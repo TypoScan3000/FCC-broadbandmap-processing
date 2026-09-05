@@ -6,7 +6,7 @@ import json
 import time
 import os
 
-# the strat variable is used to calculate the script running time
+# the start variable is used to calculate the script running time
 starting_time = time.clock()
 
 ####################################################################
@@ -50,7 +50,7 @@ cols_dtypes_counties = conf['cols_dtypes_counties']
 ########################################
 # create the blockmaster dataframe
 blockm_df = pd.read_csv(input_blockmaster_csv,usecols=['geoid10','pop'],dtype={'geoid10':'object','pop':'float'})
-# creating the series from the groupy object
+# creating the series from the groupby object
 blockm_df_gb = blockm_df.groupby(blockm_df['geoid10'].str[0:5])['pop'].sum()
 # convert series to dataframe to save the column names !!!
 temp_county_pop_df = blockm_df_gb.to_frame()
@@ -72,7 +72,7 @@ for cl_i, cl_v in enumerate(cols_lists_blocks):
         block_numprov = pd.read_csv(temp_csvs_path+'block_numprov_with0/'+input_block_numprov_zeros_csvs[cl_i],usecols=clv_v,dtype=cols_dtypes_category_blocks[cl_i][clv_i])
         accumulated_cols_list.append(block_numprov)
     # create the temp_block_numprov_pop dataframe for each of the seven files using
-    # the concat method to concatenate block_numprov and pop sereis from the us_df
+    # the concat method to concatenate block_numprov and pop series from the us_df
     accumulated_cols_list.append(blockm_df['pop'])
     temp_block_numprov_pop = pd.concat(accumulated_cols_list,axis=1)
     # free up memory
@@ -81,13 +81,13 @@ for cl_i, cl_v in enumerate(cols_lists_blocks):
     accumulated_cols_list = []
     # update the temp_block_numprov_pop by filtering out pop of 0s
     #temp_block_numprov_pop = temp_block_numprov_pop[temp_block_numprov_pop['pop'] > 0.0]
-    # repale the block_fips column with county_id column and set it as index
+    # replace the block_fips column with county_id column and set it as index
     temp_block_numprov_pop['geoid10'] = temp_block_numprov_pop.geoid10.str[0:5]
     temp_block_numprov_pop.rename(columns={'geoid10': 'county_id'}, inplace=True)
     temp_block_numprov_pop.set_index('county_id', inplace=True)
     # add a county_pop column
     temp_block_numprov_pop['county_pop'] = temp_county_pop_df
-    # reseting the index so we can have county_id as a regular column to groupby later
+    # resetting the index so we can have county_id as a regular column to groupby later
     temp_block_numprov_pop.reset_index(inplace=True)
     # saving a file for each speed in the temp_block_numprov_pop_csvs_c
     temp_block_numprov_pop.to_csv(temp_csvs_path+temp_block_numprov_pop_csvs_c[cl_i],index=False)
@@ -148,7 +148,7 @@ for csv in temp_block_numprov_pop_csvs_c:
         print("Error: %s file not found" % csv)
 
 ##############################################
-# outputing the time it took the script to run
+# outputting the time it took the script to run
 ##############################################
 running_time = time.clock() - starting_time
 print('step6_county_from_block_speeds.py took: '+str(round(running_time/60,2))+' minutes.')

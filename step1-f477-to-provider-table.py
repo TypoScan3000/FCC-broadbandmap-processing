@@ -9,7 +9,7 @@ import gc
 import json
 
 
-# the strat variable is used to calculate the script running time
+# the start variable is used to calculate the script running time
 starting_time = time.clock()
 
 # load parent_config.json needed params
@@ -66,7 +66,7 @@ d_column_list = ['d_1', 'd_2', 'd_3', 'd_4', 'd_5', 'd_6', 'd_7', 'd_8']
 d_val_arr = np.array([0.2,4,10,25,100,250,500,1000]) 
 
 ####Calculate the population above the relevant download speeds for a given hoconum & transtech combination
-#Prints download speed and population into matrices in order to vectorize comparision and summation
+#Prints download speed and population into matrices in order to vectorize comparison and summation
 #Population is multiplied by the boolean (max_download_speed >= download_speed_threshold) then summed over all block FIPS
 #for a given hoconum and transtech
 def dspeeds_vectorized(dfgroup):
@@ -153,7 +153,7 @@ merged_df[['hoconum','tech','d_1', 'd_2', 'd_3', 'd_4', 'd_5', 'd_6', 'd_7',
 
 
 ##############################################
-# outputing the time it took the script to run
+# outputting the time it took the script to run
 ##############################################
 running_time = time.clock() - starting_time
 print('step1_f477_to_provider_table.py took: '+str(round(running_time/60,2))+' minutes.')

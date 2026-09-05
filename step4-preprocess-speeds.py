@@ -2,7 +2,7 @@ import pandas as pd
 import json
 import time
 
-# the strat variable is used to calculate the script running time
+# the start variable is used to calculate the script running time
 starting_time = time.clock()
 
 # load configurations from config.json
@@ -48,7 +48,7 @@ for cl_i, cl_v in enumerate(cols_lists_blocks):
 
 
 ##############################################
-# outputing the time it took the script to run
+# outputting the time it took the script to run
 ##############################################
 running_time = time.clock() - starting_time
 print('step4_preprocess_speeds.py took: '+str(round(running_time/60,2))+' minutes.')

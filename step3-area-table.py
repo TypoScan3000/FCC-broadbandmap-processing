@@ -9,7 +9,7 @@ import time
 import os
 import json
 
-# the strat variable is used to calculate the script running time
+# the start variable is used to calculate the script running time
 starting_time = time.clock()
 
 # load parent_config.json needed params
@@ -153,7 +153,7 @@ gc.collect()
 
 
 ##############################################
-# outputing the time it took the script to run
+# outputting the time it took the script to run
 ##############################################
 running_time = time.clock() - starting_time
 print('step3_area_table.py took: '+str(round(running_time/60,2))+' minutes.')

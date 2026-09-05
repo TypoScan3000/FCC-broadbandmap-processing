@@ -7,7 +7,7 @@ import time
 import pandas as pd
 import geopandas as gpd
 
-# the strat variable is used to calculate the script running time
+# the start variable is used to calculate the script running time
 starting_time = time.clock()
 
 # helper functions
@@ -20,11 +20,11 @@ def concat_list(minx,miny,maxx,maxy):
     l = str(l)
     return l
 
-# get the parameters from tippe_config.json file
+# get the parameters from parent_config.json file
 with open('parent_config.json') as f:
     conf = json.load(f)
 
-# define the parameters from tippe_conf json object
+# define the parameters from parent_config json object
 temp_geog_geojsons_path = conf['temp_geog_geojsons_path']
 output_mbtiles_path = conf['output_mbtiles_path']
 input_geog_shapefiles_path = conf['input_geog_shapefiles_path']
@@ -41,7 +41,7 @@ PG = 'dbname='+dbname+' user='+user+' password='+password+' host='+host+' port='
 
 # Step 1: upload census shapefiles into postgres
 
-# Step 2: create bboxes in in the shapefiles and export to geojsons
+# Step 2: create bboxes in the shapefiles and export to geojsons
 for filename in os.listdir(input_geog_shapefiles_path):
     if filename.endswith('.shp'):
         # load a geopandas dataframe
@@ -106,7 +106,7 @@ for filename in os.listdir(temp_geog_geojsons_path):
 
 
 ##############################################
-# outputing the time it took the script to run
+# outputting the time it took the script to run
 ##############################################
 running_time = time.clock() - starting_time
 print('step7_geog_mbtiles_gpandas.py took: '+str(round(running_time/60,2))+' minutes.')

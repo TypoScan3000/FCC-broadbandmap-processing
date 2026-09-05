@@ -22,9 +22,9 @@ credential_url="https://api.mapbox.com/uploads/v1/"+username+"/credentials?acces
 # Step 3 -> looping through the files to upload
 ###############################################
 for i,v in enumerate(input_files):
-    # retrieving connection credintials from Mapbox
+    # retrieving connection credentials from Mapbox
     os.system('curl --output ./mapbox.json '+credential_url)
-    # saving the credintials to ./mapbox.json
+    # saving the credentials to ./mapbox.json
     with open('./mapbox.json') as f:
         mapbox_configs = json.load(f)
 
@@ -38,7 +38,7 @@ for i,v in enumerate(input_files):
     os.environ['AWS_ACCESS_KEY_ID'] = accessKeyId
     os.environ['AWS_SECRET_ACCESS_KEY'] = secretAccessKey
     os.environ['AWS_SESSION_TOKEN'] = sessionToken
-    # concatinating variables for the following two commands:
+    # concatenating variables for the following two commands:
     # 1. upload from FCC's EC2 instance to Mapbox's S3 bucket
     # 2. upload from Mapbox's S3 bucket to FCC's Mapbox account
     user_dot_map_id = username+'.'+tileset_map_ids[i]
